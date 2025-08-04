@@ -1,0 +1,85 @@
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local Mouse = LocalPlayer:GetMouse()
+local UserInputService = game:GetService("UserInputService")
+
+-- GUI الأساسي
+local gui = Instance.new("ScreenGui", LocalPlayer:WaitForChild("PlayerGui"))
+gui.Name = "SofyanClassicGUI"
+
+-- أيقونة 🌀 قابلة للسحب
+local icon = Instance.new("TextButton", gui)
+icon.Size = UDim2.new(0, 40, 0, 40)
+icon.Position = UDim2.new(0, 15, 0, 15)
+icon.Text = "🌀"
+icon.Font = Enum.Font.SourceSansBold
+icon.TextSize = 28
+icon.TextColor3 = Color3.new(1, 1, 1)
+icon.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+icon.Active = true
+icon.Draggable = true
+
+-- الإطار الرئيسي (النافذة)
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 260, 0, 150)
+frame.Position = UDim2.new(0, 70, 0, 70)
+frame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+frame.Active = true
+frame.Draggable = true
+frame.Visible = false
+
+-- عنوان الواجهة
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Position = UDim2.new(0, 0, 0, 0)
+title.Text = "سفيان عمكك"
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 22
+title.TextColor3 = Color3.new(1, 1, 1)
+title.BackgroundColor3 = Color3.fromRGB(50, 0, 50)
+
+-- زر إغلاق
+local closeBtn = Instance.new("TextButton", frame)
+closeBtn.Size = UDim2.new(0, 240, 0, 35)
+closeBtn.Position = UDim2.new(0, 10, 0, 100)
+closeBtn.BackgroundColor3 = Color3.fromRGB(150, 0, 0)
+closeBtn.Font = Enum.Font.SourceSansBold
+closeBtn.TextSize = 18
+closeBtn.TextColor3 = Color3.new(1, 1, 1)
+closeBtn.Text = "❌ إغلاق"
+
+closeBtn.MouseButton1Click:Connect(function()
+    frame.Visible = false
+end)
+
+-- تفعيل وإلغاء إظهار النافذة عند الضغط على الأيقونة
+icon.MouseButton1Click:Connect(function()
+    frame.Visible = not frame.Visible
+end)
+
+-- زر Teleport Mode
+local teleportBtn = Instance.new("TextButton", frame)
+teleportBtn.Size = UDim2.new(0, 240, 0, 35)
+teleportBtn.Position = UDim2.new(0, 10, 0, 50)
+teleportBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 0)
+teleportBtn.Font = Enum.Font.SourceSansBold
+teleportBtn.TextSize = 18
+teleportBtn.TextColor3 = Color3.new(1, 1, 1)
+teleportBtn.Text = "🚀 Teleport Mode [OFF]"
+
+local teleporting = false
+
+teleportBtn.MouseButton1Click:Connect(function()
+    teleporting = not teleporting
+    teleportBtn.Text = "🚀 Teleport Mode [" .. (teleporting and "ON" or "OFF") .. "]"
+end)
+
+-- حدث الضغط على الشاشة
+Mouse.Button1Down:Connect(function()
+    if teleporting then
+        local hit = Mouse.Hit
+        if hit then
+            LocalPlayer.Character:MoveTo(Vector3.new(hit.X, LocalPlayer.Character.HumanoidRootPart.Position.Y, hit.Z))
+        end
+    end
+end)
